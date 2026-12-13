@@ -79,8 +79,10 @@ To do this, we split the U.S. into 10x10(km) grid cells and add weather data so 
     └── notebooks/
         ├── 01_create_pop_den_and_fire_rdd.ipynb
         ├── 02_create_climate_and_epa_rdd.ipynb
-        ├── 03_join_all_rdd.ipynb
-        ├── 04_transform_rdd.ipynb
-        ├── 05_benchmark_rdd.ipynb
-        └── 06_visualization_rdd.ipynb
+        ├── 03_join_transform_rdd.ipynb
+        ├── 04_density_vs_co.ipynb
+        ├── 05_fire_occurence_vs_density.ipynb
+        ├── 06_fire_size_and_cause_vs_density.ipynb
+        ├── 07_aq_recovery_after_fire.ipynb
+        └── 08_metrics_rdd.ipynb
 ```
