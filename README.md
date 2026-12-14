@@ -86,3 +86,20 @@ To do this, we split the U.S. into 10x10(km) grid cells and add weather data so 
         ├── 07_aq_recovery_after_fire.ipynb
         └── 08_metrics_rdd.ipynb
 ```
+
+## Data processing and visualization
+
+Run the notebooks in this order on a non-serverless Databricks cluster. Notebooks 04 and 08 ran on Lit_Denser Cluster 1 and the others on Lit_Denser Cluster 3. All processing uses RDDs, all data is read from gs://lit-denser-data, and the credentials come from the Databricks secret scope lit-scope-2.
+
+| Order | Notebook | What it does |
+|---|---|---|
+| 01 | 01_create_pop_den_and_fire_rdd | Cleans the population density and wildfire raw files and saves them to cleaned/population and cleaned/fires |
+| 02 | 02_create_climate_and_epa_rdd | Cleans gridMET weather and EPA air quality data and saves them to cleaned/gridmet and cleaned/air_quality |
+| 03 | 03_join_transform_rdd | Joins the four sources on 10 km grid cells and writes transformed/join_2020_v1/daily and /fires |
+| 04 | 04_density_vs_co | Q1 and Q4: population density vs. CO, and unhealthy CO days near fires |
+| 05 | 05_fire_occurence_vs_density | Q2 and Q5: wildfire occurrence and frequency by density group |
+| 06 | 06_fire_size_and_cause_vs_density | Q6 and Q7: fire size and cause by density group |
+| 07 | 07_aq_recovery_after_fire | Q3: days for CO and PM2.5 to return to baseline after large fires |
+| 08 | 08_metrics_rdd | Charts and tables of the run times recorded for the efficiency changes (does not read GCS data) |
+
+Run 01 and 02 first, then 03. Notebooks 04 to 07 only need the output of 03 and can run in any order.
